@@ -2,25 +2,102 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #12232e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
+
+  /* Brand palette */
+  --color-primary: #0f4c81;
+  --color-primary-50: #eef5fb;
+  --color-primary-100: #d8e7f5;
+  --color-primary-200: #b0cfe9;
+  --color-primary-300: #7fb0d9;
+  --color-primary-400: #4a8cc4;
+  --color-primary-500: #1f699f;
+  --color-primary-600: #0f4c81;
+  --color-primary-700: #0c3d68;
+  --color-primary-800: #0a3053;
+  --color-primary-900: #082642;
+
+  --color-secondary: #2ec4b6;
+  --color-secondary-50: #ecfaf8;
+  --color-secondary-100: #cff2ee;
+  --color-secondary-200: #a0e5dd;
+  --color-secondary-300: #6bd4c9;
+  --color-secondary-400: #2ec4b6;
+  --color-secondary-500: #23a89c;
+  --color-secondary-600: #1d8a80;
+  --color-secondary-700: #1a6f68;
+
+  --color-accent: #ff8c42;
+  --color-accent-50: #fff4ec;
+  --color-accent-100: #ffe4d0;
+  --color-accent-200: #ffc8a0;
+  --color-accent-300: #ffa96b;
+  --color-accent-400: #ff8c42;
+  --color-accent-500: #f97316;
+  --color-accent-600: #d95f0e;
+
+  --radius-card: 24px;
+  --radius-btn: 9999px;
+
+  --shadow-soft: 0 8px 30px rgba(15, 76, 129, 0.08);
+  --shadow-card: 0 12px 40px rgba(15, 76, 129, 0.12);
+  --shadow-card-hover: 0 24px 60px rgba(15, 76, 129, 0.18);
+  --shadow-glow: 0 10px 40px rgba(46, 196, 182, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #2ec4b6;
+  color: #ffffff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef5fb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0f4c81, #2ec4b6);
+  border-radius: 999px;
+}
+
+/* Glassmorphism helpers */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.glass-dark {
+  background: rgba(18, 35, 46, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #0f4c81 0%, #2ec4b6 60%, #ff8c42 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
